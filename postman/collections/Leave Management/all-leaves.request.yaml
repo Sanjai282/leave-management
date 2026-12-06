@@ -1,0 +1,7 @@
+$kind: http-request
+name: all-leaves
+order: 4000
+url: 'http://localhost:5000/api/leaves/all'
+method: GET
+headers:
+  Authorization: 'Bearer {{auth_token}}'

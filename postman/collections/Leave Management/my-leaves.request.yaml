@@ -1,0 +1,7 @@
+$kind: http-request
+name: my-leaves
+order: 3000
+url: 'http://localhost:5000/api/leaves/my'
+method: GET
+headers:
+  Authorization: 'Bearer {{auth_token}}'
