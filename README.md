@@ -1,161 +1,333 @@
-# Leave Management
 
-A full-stack leave management app with employee leave requests and manager review. Employees can track their available leave and request status; managers can review all requests and approve or reject pending ones.
+<div align="center">
 
-## Features
+# 🏢 Leave Management System
 
-- Register and sign in with password hashing and JSON Web Token (JWT) authentication.
-- Submit leave requests with a date range and reason.
-- Validate the requested days against the employee's available balance.
-- Review personal request history and status as an employee.
-- Review all requests and approve or reject pending requests as a manager.
-- Deduct approved days from the employee's leave balance.
+### ✨ Smart • Simple • Seamless Leave Management
 
-## Approval flow
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=36BCF7&center=true&vCenter=true&width=650&lines=Manage+Leaves+Effortlessly;Employee+%26+Manager+Dashboard;Fast+Approval+Workflow;Built+with+MERN+Technologies" alt="Typing SVG" />
 
-![Leave request approval flow](docs/images/leave-request-approval-pipeline.png)
+<br/>
 
-[View the original PDF](docs/leave-request-approval-pipeline.pdf).
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
 
-## Technology
+<br/>
 
-| Area | Technologies |
-| --- | --- |
-| Frontend | React, Vite, JavaScript, CSS |
-| Backend | Node.js, Express |
-| Database | MongoDB, Mongoose |
-| Authentication | JWT, bcryptjs |
-| Deployment | Render Blueprint, MongoDB Atlas |
+![Status](https://img.shields.io/badge/Project-Active-success?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+![Version](https://img.shields.io/badge/Version-1.0.0-purple?style=flat-square)
 
-## Project structure
+</div>
+
+---
+
+## 🌟 About The Project
+
+**Leave Management System** is a full-stack web application designed to simplify employee leave management.
+
+Employees can apply for leave, track their application status, and check their remaining leave balance. Managers can review applications and approve or reject leave requests through a centralized dashboard.
+
+The application provides a secure, user-friendly and efficient leave management experience.
+
+---
+
+## ✨ Key Features
+
+<table>
+<tr>
+<td width="50%">
+
+### 👨‍💼 Employee Dashboard
+
+- 🔐 Secure registration and login
+- 📝 Apply for leave
+- 📅 Select leave dates
+- 📊 Check leave balance
+- 📋 View leave history
+- 🔎 Track application status
+
+</td>
+<td width="50%">
+
+### 👨‍💻 Manager Dashboard
+
+- 🔐 Secure manager login
+- 👥 View all employee requests
+- ✅ Approve leave applications
+- ❌ Reject leave applications
+- 📊 Monitor pending requests
+- 📋 Manage leave records
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🔄 Leave Approval Workflow
+
+<div align="center">
+
+```mermaid
+flowchart TD
+    A([👤 Employee Login]) --> B[📝 Apply for Leave]
+    B --> C{📊 Balance Validation}
+    C -->|Insufficient| D[❌ Request Rejected]
+    C -->|Sufficient| E[⏳ Pending Request]
+    E --> F[👨‍💼 Manager Review]
+    F --> G{Approval Decision}
+    G -->|Approve| H[✅ Leave Approved]
+    G -->|Reject| I[❌ Leave Rejected]
+    H --> J[📉 Update Leave Balance]
+    I --> K[📋 Update Request Status]
+    J --> L([🏁 Completed])
+    K --> L
+```
+
+</div>
+
+---
+
+## 🛠️ Tech Stack
+
+<div align="center">
+
+| Technology | Purpose |
+|---|---|
+| ⚛️ React | Frontend UI |
+| ⚡ Vite | Development server |
+| 🎨 CSS | Styling and animations |
+| 🟢 Node.js | Backend runtime |
+| 🚀 Express.js | REST API |
+| 🍃 MongoDB | Database |
+| 🔗 Mongoose | Database modeling |
+| 🔐 JWT | Authentication |
+| 🔒 bcrypt | Password hashing |
+
+</div>
+
+---
+
+## 📂 Project Structure
 
 ```text
 leave-management/
+│
 ├── backend/
-│   ├── middleware/       # JWT authentication and role checks
-│   ├── models/           # User and leave schemas
-│   ├── routes/           # Authentication and leave API routes
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
 │   ├── .env.example
+│   ├── package.json
 │   └── server.js
+│
 ├── frontend/
 │   ├── public/
-│   └── src/              # React app and styles
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
+│
 ├── docs/
 │   ├── images/
 │   │   └── leave-request-approval-pipeline.png
 │   └── leave-request-approval-pipeline.pdf
-├── postman/              # API request examples
-├── render.yaml
-├── package.json
-└── README.md
+│
+├── postman/
+│
+├── README.md
+└── render.yaml
 ```
 
-## Run locally
+---
 
-### Prerequisites
+## 🚀 Getting Started
 
-- Node.js and npm
-- MongoDB running locally, or a MongoDB Atlas connection string
+Follow these steps to run the project locally.
 
-### Install and configure
+### 1️⃣ Prerequisites
 
-From the project root, install each package set:
+Make sure you have installed:
+
+- Node.js
+- npm
+- MongoDB (Local or MongoDB Atlas)
+- Git
+
+### 2️⃣ Clone Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+```bash
+cd leave-management
+```
+
+### 3️⃣ Install Dependencies
+
+Install root dependencies:
 
 ```bash
 npm install
+```
+
+Install backend dependencies:
+
+```bash
 npm --prefix backend install
+```
+
+Install frontend dependencies:
+
+```bash
 npm --prefix frontend install
 ```
 
-Create a local backend environment file:
+### 4️⃣ Configure Environment Variables
 
-```bash
-cp backend/.env.example backend/.env
+Create a `.env` file inside the backend folder.
+
+```env
+PORT=5050
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_private_secret_key
 ```
 
-Edit `backend/.env` and set a private `JWT_SECRET`. The example uses a local MongoDB URI and sets the API port to `5050`. Keep `.env` files out of version control.
+Replace the MongoDB connection string with your actual database URL.
 
-### Start the app
+**Important:** Never upload your `.env` file to GitHub.
 
-From the project root, start both services:
+### 5️⃣ Run the Application
+
+From the project root:
 
 ```bash
 npm run dev
 ```
 
-- Frontend: <http://localhost:5173>
-- Backend health endpoint: <http://localhost:5050/> (responds with `LEAVE BACKEND OK`)
-- API base URL: `http://localhost:5050/api`
+### 6️⃣ Open in Browser
 
-The frontend defaults to the local API URL. To use a different API host, set `VITE_API_URL` for the frontend build.
+| Service | URL |
+|---|---|
+| 🌐 Frontend | http://localhost:5173 |
+| ⚙️ Backend API | http://localhost:5050 |
+| 🔗 API Base URL | http://localhost:5050/api |
 
-To run the services separately, use two terminals from the project root:
+---
 
-```bash
-npm --prefix backend run dev
+## 🔗 API Endpoints
+
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/api/auth/register` | Public |
+| POST | `/api/auth/login` | Public |
+| POST | `/api/leave/apply` | Employee |
+| GET | `/api/leave/my` | Employee |
+| GET | `/api/leave/all` | Manager |
+| PATCH | `/api/leave/:id/approve` | Manager |
+| PATCH | `/api/leave/:id/reject` | Manager |
+
+🔐 Protected routes require:
+
+```http
+Authorization: Bearer YOUR_JWT_TOKEN
 ```
 
-```bash
-npm --prefix frontend run dev
-```
+---
 
-### Environment variables
+## 🔒 Security Features
 
-| Variable | Used by | Purpose |
-| --- | --- | --- |
-| `MONGO_URI` | Backend | MongoDB connection string; required |
-| `JWT_SECRET` | Backend | Secret used to sign and verify JWTs; required |
-| `PORT` | Backend | API port; the example sets `5050`, while the server defaults to `5000` if unset |
-| `CLIENT_URL` | Backend | Allowed frontend origin or comma-separated origins; the example sets `http://localhost:5173` |
-| `VITE_API_URL` | Frontend | API base URL; defaults to `http://localhost:5050/api` |
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Role-based access control.
+- Protected API endpoints.
+- Employee-only leave application.
+- Manager-only approval permissions.
+- Public registration always creates an Employee account.
 
-## User roles
+**Manager accounts must be created or promoted by a trusted administrator.**
 
-| Role | Capabilities |
-| --- | --- |
-| Employee | Submit leave requests, view personal requests and status, and view available leave |
-| Manager | View all employee requests and approve or reject pending requests |
+---
 
-Public registration always creates an `EMPLOYEE`. To provision a manager, a trusted administrator must update the account's `role` to `MANAGER` in the database. The user must sign in again to receive a token with the updated role.
+## 🗄️ Database Collections
 
-## API reference
+### 👤 Users Collection
 
-All API routes use the `/api` prefix. Protected routes require an `Authorization: Bearer <token>` header.
+| Field | Description |
+|---|---|
+| name | Employee name |
+| email | Unique email |
+| password | Hashed password |
+| role | EMPLOYEE / MANAGER |
+| leaveBalance | Available leave days |
 
-| Method | Endpoint | Access | Description |
-| --- | --- | --- | --- |
-| `POST` | `/api/auth/register` | Public | Register an employee with `name`, `email`, and `password` |
-| `POST` | `/api/auth/login` | Public | Sign in and receive a JWT |
-| `POST` | `/api/leave/apply` | Employee | Submit a request with `startDate`, `endDate`, and `reason` |
-| `GET` | `/api/leave/my` | Employee | Get personal requests and current leave balance |
-| `GET` | `/api/leave/all` | Manager | Get all requests with employee details |
-| `PATCH` | `/api/leave/:id/approve` | Manager | Approve a pending request and deduct its days |
-| `PATCH` | `/api/leave/:id/reject` | Manager | Reject a pending request without changing the balance |
+### 📋 Leaves Collection
 
-Leave days are counted inclusively. Requests with an end date before the start date or more days than the employee's available balance are rejected.
+| Field | Description |
+|---|---|
+| employee | Reference to user |
+| startDate | Leave starting date |
+| endDate | Leave ending date |
+| days | Total leave days |
+| reason | Leave reason |
+| status | PENDING / APPROVED / REJECTED |
+| timestamps | Created and updated dates |
 
-## Data model
+---
 
-Mongoose stores data in the `users` and `leaves` collections.
+## 🌍 Deployment
 
-- **User:** name, unique email, hashed password, role (`EMPLOYEE` or `MANAGER`), and leave balance (defaults to 20 days).
-- **Leave:** employee reference, start and end dates, inclusive day count, reason, status (`PENDING`, `APPROVED`, or `REJECTED`), and timestamps.
+This project supports deployment using **Render and MongoDB Atlas**.
 
-## Deployment
+1. Create a MongoDB Atlas cluster.
+2. Configure your database credentials.
+3. Push your project to GitHub.
+4. Open Render.
+5. Select **New → Blueprint**.
+6. Connect your GitHub repository.
+7. Configure `MONGO_URI`.
+8. Deploy the application.
 
-[`render.yaml`](render.yaml) defines a Render web service for the API and a Render static site for the frontend. MongoDB is hosted separately on Atlas.
+The frontend and backend will be deployed as separate services.
 
-1. Create a MongoDB Atlas cluster and database user. Keep the connection string private.
-2. In Render, select **New → Blueprint**, connect this repository, and choose the `main` branch.
-3. Provide the Atlas connection string as `MONGO_URI` when prompted. The Blueprint generates `JWT_SECRET` and configures the API and frontend URLs.
-4. Deploy the Blueprint and use the service URLs displayed in the Render dashboard.
-5. If the API cannot connect to Atlas, allow the backend's outbound IP addresses in the Atlas IP access list and redeploy.
+---
 
-The Blueprint configures Render services named `sanjai282-leave-api` and `sanjai282-leave-frontend`. Deployment status and final URLs are shown in Render; this README does not imply that a deployment is currently live. The free backend service may spin down when idle, so its first request after a quiet period can take longer.
+## 🔮 Future Enhancements
 
-## Security
+- 📧 Email notifications for leave approvals.
+- 📱 Mobile-friendly interface.
+- 📊 Advanced leave analytics.
+- 📅 Calendar-based leave visualization.
+- 🔔 Real-time notifications.
+- 📄 Downloadable leave reports.
+- 🏢 Multiple department management.
 
-- Never commit `.env` files, database credentials, or JWT secrets.
-- Use a strong, private `JWT_SECRET` and a dedicated MongoDB database user.
-- Public registration cannot assign the manager role. Provision managers only through trusted database administration.
-- Restrict Atlas network access to the backend's required outbound IP addresses where possible.
+---
+
+## 👨‍💻 Author
+
+<div align="center">
+
+### Sanjai
+
+**Full Stack Developer**
+
+Building efficient and user-friendly web applications.
+
+</div>
+
+---
+
+<div align="center">
+
+### ⭐ If you like this project, give it a star!
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=3000&pause=1000&color=00C896&center=true&vCenter=true&width=500&lines=Thanks+for+visiting!;Happy+Coding+%F0%9F%9A%80" alt="Thank You" />
+
+**Made with ❤️ using React, Node.js & MongoDB**
+
+</div>
