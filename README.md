@@ -18,6 +18,10 @@ leave-management/
 │   ├── src/
 │   ├── package.json
 │   └── vite.config.js
+├── docs/
+│   ├── images/
+│   │   └── leave-request-approval-pipeline.png
+│   └── leave-request-approval-pipeline.pdf
 ├── postman/
 └── README.md
 ```
@@ -35,6 +39,14 @@ leave-management/
 - **Manager**: view all leave requests and approve or reject pending requests.
 
 The API restricts leave operations by role. Public registration always creates an `EMPLOYEE` account. Managers must be provisioned by a trusted administrator.
+
+## Leave request approval flow
+
+The diagram shows how employees submit leave requests, how balances are validated, and how managers review and approve or reject pending requests.
+
+![Leave request approval pipeline](docs/images/leave-request-approval-pipeline.png)
+
+[Open the original PDF](docs/leave-request-approval-pipeline.pdf).
 
 ## API endpoints
 
