@@ -1,111 +1,181 @@
-\# Leave Management\
-\
-A leave management application with a React/Vite frontend and an Express/MongoDB API. Employees can submit and track leave requests, while managers can review and approve or reject requests.\
-\
-\## Project structure\
-\
-\`\`\`text\
-leave-management/\
-├── backend/\
-│   ├── middleware/\
-│   ├── models/\
-│   ├── routes/\
-│   ├── .env.example\
-│   ├── package.json\
-│   └── server.js\
-├── frontend/\
-│   ├── public/\
-│   ├── src/\
-│   ├── package.json\
-│   └── vite.config.js\
-├── docs/\
-│   ├── images/\
-│   │   └── leave-request-approval-pipeline.png\
-│   └── leave-request-approval-pipeline.pdf\
-├── postman/\
-└── README.md\
-\`\`\`\
-\
-\## Tech stack\
-\
-\- Frontend: React, Vite, JavaScript, CSS\
-\- Backend: Node.js, Express\
-\- Database: MongoDB with Mongoose\
-\- Authentication: JSON Web Tokens and bcrypt password hashing\
-\
-\## User roles and permissions\
-\
-\- \*\*Employee\*\* (default role): register, sign in, submit leave requests, and view their own requests and leave balance.\
-\- \*\*Manager\*\*: view all leave requests and approve or reject pending requests.\
-\
-The API restricts leave operations by role. Public registration always creates an \`EMPLOYEE\` account. Managers must be provisioned by a trusted administrator.\
-\
-\## Leave request approval flow\
-\
-The diagram shows how employees submit leave requests, how balances are validated, and how managers review and approve or reject pending requests.\
-\
-![Leave request approval pipeline]\(docs/images/leave-request-approval-pipeline.png)\
-\
-[Open the original PDF]\(docs/leave-request-approval-pipeline.pdf).\
-\
-\## API endpoints\
-\
-All API routes use the \`/api\` prefix.\
-\
-\| Method | Endpoint | Access | Description |\
-\| --- | --- | --- | --- |\
-\| \`POST\` | \`/api/auth/register\` | Public | Create an account |\
-\| \`POST\` | \`/api/auth/login\` | Public | Sign in and receive a JWT |\
-\| \`POST\` | \`/api/leave/apply\` | Employee | Submit a leave request |\
-\| \`GET\` | \`/api/leave/my\` | Employee | Get own requests and leave balance |\
-\| \`GET\` | \`/api/leave/all\` | Manager | List all requests |\
-\| \`PATCH\` | \`/api/leave/:id/approve\` | Manager | Approve a pending request |\
-\| \`PATCH\` | \`/api/leave/:id/reject\` | Manager | Reject a pending request |\
-\
-Protected endpoints require \`Authorization: Bearer \<token>\`.\
-\
-\## Database collections\
-\
-Mongoose creates the \`users\` and \`leaves\` collections.\
-\
-\- \*\*User\*\*: \`name\` (required), \`email\` (required, unique), \`password\` (required and hashed), \`role\` (\`EMPLOYEE\` or \`MANAGER\`, defaults to \`EMPLOYEE\`), and \`leaveBalance\` (defaults to 20).\
-\- \*\*Leave\*\*: \`employee\` (required reference to a user), \`startDate\`, \`endDate\`, \`days\`, \`reason\`, \`status\` (\`PENDING\`, \`APPROVED\`, or \`REJECTED\`), and Mongoose \`createdAt\`/\`updatedAt\` timestamps.\
-\
-\## Run locally\
-\
-Requirements: Node.js and MongoDB (local or hosted).\
-\
-1\. Install dependencies:\
-\
-&#x20;  \`\`\`sh\
-&#x20;  npm install\
-&#x20;  npm --prefix backend install\
-&#x20;  npm --prefix frontend install\
-&#x20;  \`\`\`\
-\
-2\. Copy \`backend/.env.example\` to \`backend/.env\` and set \`MONGO_URI\` and a private \`JWT_SECRET\`.\
-3\. Start the API and frontend from the project root:\
-\
-&#x20;  \`\`\`sh\
-&#x20;  npm run dev\
-&#x20;  \`\`\`\
-\
-&#x20;  The frontend runs at \`http\://localhost:5173\`; the API runs at \`http\://localhost:5050\`. The frontend uses \`http\://localhost:5050/api\` by default; set \`VITE_API_URL\` when the API is hosted elsewhere.\
-\
-To run either service separately, use \`npm --prefix backend run dev\` and \`npm --prefix frontend run dev\` in separate terminals.\
-\
-\## Deployment\
-\
-The root-level \`render.yaml\` configures the frontend and backend as a Render Blueprint. To deploy:\
-\
-1\. Create a MongoDB Atlas cluster and database user. Keep the database password and connection string private.\
-2\. In Render, choose \*\*New > Blueprint\*\*, connect this repository, and select the \`main\` branch.\
-3\. When prompted for \`MONGO_URI\`, enter the Atlas connection string for the \`leave-management\` database. Render generates \`JWT_SECRET\` and configures the frontend API URL and backend CORS origin from the Blueprint.\
-4\. Deploy the Blueprint. The frontend and API will be available at the \`onrender.com\` URLs shown in Render for \`sanjai282-leave-frontend\` and \`sanjai282-leave-api\`.\
-5\. If the backend cannot connect to Atlas, add the backend's outbound IP addresses from its Render settings to the Atlas IP access list, then redeploy.\
-\
-The free Render backend may spin down when idle, so the first request after a quiet period can take longer. The local development URLs are not the deployed URLs.\
-\
-To create a manager account, promote a trusted account directly in the database; never allow public sign-up to assign the manager role.\
-\
-Never commit \`.env\` files, database credentials, or JWT secrets.\
+# Leave Management
+
+A role-based leave management application for submitting, reviewing, and tracking employee leave requests.
+
+Employees can request time off and monitor their balance and request status. Managers can review requests across the organization and approve or reject pending items.
+
+## Contents
+
+- [Features](#features)
+- [Approval workflow](#approval-workflow)
+- [Technology](#technology)
+- [Project structure](#project-structure)
+- [Local development](#local-development)
+- [API reference](#api-reference)
+- [Manager access](#manager-access)
+- [Deployment](#deployment)
+- [Security](#security)
+
+## Features
+
+| Role | Capabilities |
+| --- | --- |
+| Employee | Register and sign in; submit leave requests; view personal history, status, and available balance |
+| Manager | View all employee requests and review details; approve or reject pending requests |
+
+Requests are validated against the employee's available balance. Leave days are counted inclusively. Approving a request deducts its days from the balance; rejecting it does not.
+
+## Approval workflow
+
+![Leave request approval flow](docs/images/leave-request-approval-pipeline.png)
+
+[View the source PDF](docs/leave-request-approval-pipeline.pdf).
+
+New requests are saved as `PENDING` after date and balance validation. The manager's approval action checks the balance again before deducting the requested days.
+
+## Technology
+
+| Component | Technologies |
+| --- | --- |
+| Frontend | React, Vite, JavaScript, CSS |
+| Backend | Node.js, Express |
+| Database | MongoDB, Mongoose |
+| Authentication | JSON Web Tokens (JWT), bcryptjs |
+| Deployment configuration | Render Blueprint; MongoDB Atlas |
+
+## Project structure
+
+```text
+leave-management/
+├── backend/
+│   ├── middleware/       # Authentication and role checks
+│   ├── models/           # User and leave schemas
+│   ├── routes/           # Authentication and leave endpoints
+│   ├── .env.example
+│   └── server.js
+├── frontend/
+│   ├── public/
+│   └── src/              # React application and styles
+├── docs/
+│   ├── images/
+│   │   └── leave-request-approval-pipeline.png
+│   └── leave-request-approval-pipeline.pdf
+├── postman/              # API request examples
+├── render.yaml
+├── package.json
+└── README.md
+```
+
+## Local development
+
+### Prerequisites
+
+- Node.js and npm
+- MongoDB running locally or a MongoDB Atlas connection string
+
+### Install dependencies
+
+Run these commands from the project root:
+
+```bash
+npm install
+npm --prefix backend install
+npm --prefix frontend install
+```
+
+### Configure the environment
+
+Copy the example backend environment file:
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+Set `MONGO_URI` to a reachable MongoDB instance and replace the example `JWT_SECRET` with a private secret. The sample configuration uses port `5050` and allows the local frontend origin.
+
+| Variable | Used by | Purpose |
+| --- | --- | --- |
+| `MONGO_URI` | Backend | MongoDB connection string |
+| `JWT_SECRET` | Backend | Secret used to sign and verify JWTs |
+| `PORT` | Backend | API port; the sample sets `5050`, and the server defaults to `5000` if unset |
+| `CLIENT_URL` | Backend | Allowed frontend origin or comma-separated origins |
+| `VITE_API_URL` | Frontend | API base URL; defaults to `http://localhost:5050/api` |
+
+### Start the application
+
+Start both the API and frontend from the project root:
+
+```bash
+npm run dev
+```
+
+| Service | Local address |
+| --- | --- |
+| Frontend | <http://localhost:5173> |
+| API base URL | `http://localhost:5050/api` |
+| API health endpoint | <http://localhost:5050/> |
+
+The health endpoint responds with `LEAVE BACKEND OK` after the database connection succeeds. The frontend defaults to the local API URL; set `VITE_API_URL` when using a different API host.
+
+To run the services separately, use two terminals from the project root:
+
+```bash
+npm --prefix backend run dev
+```
+
+```bash
+npm --prefix frontend run dev
+```
+
+## API reference
+
+All API routes use the `/api` prefix. Protected routes require the following header:
+
+```http
+Authorization: Bearer <token>
+```
+
+| Method | Endpoint | Access | Description |
+| --- | --- | --- | --- |
+| `POST` | `/api/auth/register` | Public | Register an employee with `name`, `email`, and `password` |
+| `POST` | `/api/auth/login` | Public | Sign in and receive a JWT |
+| `POST` | `/api/leave/apply` | Employee | Submit a request with `startDate`, `endDate`, and `reason` |
+| `GET` | `/api/leave/my` | Employee | Get personal requests and current leave balance |
+| `GET` | `/api/leave/all` | Manager | Get all leave requests |
+| `PATCH` | `/api/leave/:id/approve` | Manager | Approve a pending request and deduct its days |
+| `PATCH` | `/api/leave/:id/reject` | Manager | Reject a pending request without changing the balance |
+
+Requests with an end date before the start date or more days than the employee's available balance are rejected.
+
+## Manager access
+
+Public registration always creates an `EMPLOYEE` account. Manager access must be assigned by a trusted administrator in the MongoDB `users` collection. For example, in `mongosh`:
+
+```javascript
+db.users.updateOne(
+  { email: "manager@example.com" },
+  { $set: { role: "MANAGER" } }
+)
+```
+
+After the role is updated, the manager should sign in again to receive a token with the new role. Do not expose manager-role assignment through public registration.
+
+## Deployment
+
+[`render.yaml`](render.yaml) defines a Render API service and a static frontend. MongoDB Atlas provides the hosted database.
+
+1. Create an Atlas cluster and database user, then obtain the connection string.
+2. In Render, create a Blueprint using this repository and select the `main` branch.
+3. Supply the Atlas connection string as `MONGO_URI`. The Blueprint generates `JWT_SECRET` and configures the API and frontend URL settings.
+4. Configure Atlas network access so the Render API can connect.
+5. Deploy the services and use the URLs shown in the Render dashboard.
+
+The API uses Render's free plan in the Blueprint and may spin down when idle. The current deployment status and service URLs are available in Render; the Blueprint configuration does not by itself confirm that the application is live.
+
+## Security
+
+- Passwords are hashed before storage.
+- JWTs expire after one day.
+- Role checks protect employee and manager endpoints.
+- Public registration always assigns the employee role. Manager access should be granted only by a trusted administrator.
+- Keep `.env` files, database credentials, and JWT secrets private. Never commit secrets to the repository.
