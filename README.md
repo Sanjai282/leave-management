@@ -1,333 +1,111 @@
-
-<div align="center">
-
-# 🏢 Leave Management System
-
-### ✨ Smart • Simple • Seamless Leave Management
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=36BCF7&center=true&vCenter=true&width=650&lines=Manage+Leaves+Effortlessly;Employee+%26+Manager+Dashboard;Fast+Approval+Workflow;Built+with+MERN+Technologies" alt="Typing SVG" />
-
-<br/>
-
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
-![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-
-<br/>
-
-![Status](https://img.shields.io/badge/Project-Active-success?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
-![Version](https://img.shields.io/badge/Version-1.0.0-purple?style=flat-square)
-
-</div>
-
----
-
-## 🌟 About The Project
-
-**Leave Management System** is a full-stack web application designed to simplify employee leave management.
-
-Employees can apply for leave, track their application status, and check their remaining leave balance. Managers can review applications and approve or reject leave requests through a centralized dashboard.
-
-The application provides a secure, user-friendly and efficient leave management experience.
-
----
-
-## ✨ Key Features
-
-<table>
-<tr>
-<td width="50%">
-
-### 👨‍💼 Employee Dashboard
-
-- 🔐 Secure registration and login
-- 📝 Apply for leave
-- 📅 Select leave dates
-- 📊 Check leave balance
-- 📋 View leave history
-- 🔎 Track application status
-
-</td>
-<td width="50%">
-
-### 👨‍💻 Manager Dashboard
-
-- 🔐 Secure manager login
-- 👥 View all employee requests
-- ✅ Approve leave applications
-- ❌ Reject leave applications
-- 📊 Monitor pending requests
-- 📋 Manage leave records
-
-</td>
-</tr>
-</table>
-
----
-
-## 🔄 Leave Approval Workflow
-
-<div align="center">
-
-```mermaid
-flowchart TD
-    A([👤 Employee Login]) --> B[📝 Apply for Leave]
-    B --> C{📊 Balance Validation}
-    C -->|Insufficient| D[❌ Request Rejected]
-    C -->|Sufficient| E[⏳ Pending Request]
-    E --> F[👨‍💼 Manager Review]
-    F --> G{Approval Decision}
-    G -->|Approve| H[✅ Leave Approved]
-    G -->|Reject| I[❌ Leave Rejected]
-    H --> J[📉 Update Leave Balance]
-    I --> K[📋 Update Request Status]
-    J --> L([🏁 Completed])
-    K --> L
-```
-
-</div>
-
----
-
-## 🛠️ Tech Stack
-
-<div align="center">
-
-| Technology | Purpose |
-|---|---|
-| ⚛️ React | Frontend UI |
-| ⚡ Vite | Development server |
-| 🎨 CSS | Styling and animations |
-| 🟢 Node.js | Backend runtime |
-| 🚀 Express.js | REST API |
-| 🍃 MongoDB | Database |
-| 🔗 Mongoose | Database modeling |
-| 🔐 JWT | Authentication |
-| 🔒 bcrypt | Password hashing |
-
-</div>
-
----
-
-## 📂 Project Structure
-
-```text
-leave-management/
-│
-├── backend/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── .env.example
-│   ├── package.json
-│   └── server.js
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   ├── package.json
-│   └── vite.config.js
-│
-├── docs/
-│   ├── images/
-│   │   └── leave-request-approval-pipeline.png
-│   └── leave-request-approval-pipeline.pdf
-│
-├── postman/
-│
-├── README.md
-└── render.yaml
-```
-
----
-
-## 🚀 Getting Started
-
-Follow these steps to run the project locally.
-
-### 1️⃣ Prerequisites
-
-Make sure you have installed:
-
-- Node.js
-- npm
-- MongoDB (Local or MongoDB Atlas)
-- Git
-
-### 2️⃣ Clone Repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-```bash
-cd leave-management
-```
-
-### 3️⃣ Install Dependencies
-
-Install root dependencies:
-
-```bash
-npm install
-```
-
-Install backend dependencies:
-
-```bash
-npm --prefix backend install
-```
-
-Install frontend dependencies:
-
-```bash
-npm --prefix frontend install
-```
-
-### 4️⃣ Configure Environment Variables
-
-Create a `.env` file inside the backend folder.
-
-```env
-PORT=5050
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_private_secret_key
-```
-
-Replace the MongoDB connection string with your actual database URL.
-
-**Important:** Never upload your `.env` file to GitHub.
-
-### 5️⃣ Run the Application
-
-From the project root:
-
-```bash
-npm run dev
-```
-
-### 6️⃣ Open in Browser
-
-| Service | URL |
-|---|---|
-| 🌐 Frontend | http://localhost:5173 |
-| ⚙️ Backend API | http://localhost:5050 |
-| 🔗 API Base URL | http://localhost:5050/api |
-
----
-
-## 🔗 API Endpoints
-
-| Method | Endpoint | Access |
-|---|---|---|
-| POST | `/api/auth/register` | Public |
-| POST | `/api/auth/login` | Public |
-| POST | `/api/leave/apply` | Employee |
-| GET | `/api/leave/my` | Employee |
-| GET | `/api/leave/all` | Manager |
-| PATCH | `/api/leave/:id/approve` | Manager |
-| PATCH | `/api/leave/:id/reject` | Manager |
-
-🔐 Protected routes require:
-
-```http
-Authorization: Bearer YOUR_JWT_TOKEN
-```
-
----
-
-## 🔒 Security Features
-
-- JWT-based authentication.
-- Password hashing using bcrypt.
-- Role-based access control.
-- Protected API endpoints.
-- Employee-only leave application.
-- Manager-only approval permissions.
-- Public registration always creates an Employee account.
-
-**Manager accounts must be created or promoted by a trusted administrator.**
-
----
-
-## 🗄️ Database Collections
-
-### 👤 Users Collection
-
-| Field | Description |
-|---|---|
-| name | Employee name |
-| email | Unique email |
-| password | Hashed password |
-| role | EMPLOYEE / MANAGER |
-| leaveBalance | Available leave days |
-
-### 📋 Leaves Collection
-
-| Field | Description |
-|---|---|
-| employee | Reference to user |
-| startDate | Leave starting date |
-| endDate | Leave ending date |
-| days | Total leave days |
-| reason | Leave reason |
-| status | PENDING / APPROVED / REJECTED |
-| timestamps | Created and updated dates |
-
----
-
-## 🌍 Deployment
-
-This project supports deployment using **Render and MongoDB Atlas**.
-
-1. Create a MongoDB Atlas cluster.
-2. Configure your database credentials.
-3. Push your project to GitHub.
-4. Open Render.
-5. Select **New → Blueprint**.
-6. Connect your GitHub repository.
-7. Configure `MONGO_URI`.
-8. Deploy the application.
-
-The frontend and backend will be deployed as separate services.
-
----
-
-## 🔮 Future Enhancements
-
-- 📧 Email notifications for leave approvals.
-- 📱 Mobile-friendly interface.
-- 📊 Advanced leave analytics.
-- 📅 Calendar-based leave visualization.
-- 🔔 Real-time notifications.
-- 📄 Downloadable leave reports.
-- 🏢 Multiple department management.
-
----
-
-## 👨‍💻 Author
-
-<div align="center">
-
-### Sanjai
-
-**Full Stack Developer**
-
-Building efficient and user-friendly web applications.
-
-</div>
-
----
-
-<div align="center">
-
-### ⭐ If you like this project, give it a star!
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=3000&pause=1000&color=00C896&center=true&vCenter=true&width=500&lines=Thanks+for+visiting!;Happy+Coding+%F0%9F%9A%80" alt="Thank You" />
-
-**Made with ❤️ using React, Node.js & MongoDB**
-
-</div>
+\# Leave Management\
+\
+A leave management application with a React/Vite frontend and an Express/MongoDB API. Employees can submit and track leave requests, while managers can review and approve or reject requests.\
+\
+\## Project structure\
+\
+\`\`\`text\
+leave-management/\
+├── backend/\
+│   ├── middleware/\
+│   ├── models/\
+│   ├── routes/\
+│   ├── .env.example\
+│   ├── package.json\
+│   └── server.js\
+├── frontend/\
+│   ├── public/\
+│   ├── src/\
+│   ├── package.json\
+│   └── vite.config.js\
+├── docs/\
+│   ├── images/\
+│   │   └── leave-request-approval-pipeline.png\
+│   └── leave-request-approval-pipeline.pdf\
+├── postman/\
+└── README.md\
+\`\`\`\
+\
+\## Tech stack\
+\
+\- Frontend: React, Vite, JavaScript, CSS\
+\- Backend: Node.js, Express\
+\- Database: MongoDB with Mongoose\
+\- Authentication: JSON Web Tokens and bcrypt password hashing\
+\
+\## User roles and permissions\
+\
+\- \*\*Employee\*\* (default role): register, sign in, submit leave requests, and view their own requests and leave balance.\
+\- \*\*Manager\*\*: view all leave requests and approve or reject pending requests.\
+\
+The API restricts leave operations by role. Public registration always creates an \`EMPLOYEE\` account. Managers must be provisioned by a trusted administrator.\
+\
+\## Leave request approval flow\
+\
+The diagram shows how employees submit leave requests, how balances are validated, and how managers review and approve or reject pending requests.\
+\
+![Leave request approval pipeline]\(docs/images/leave-request-approval-pipeline.png)\
+\
+[Open the original PDF]\(docs/leave-request-approval-pipeline.pdf).\
+\
+\## API endpoints\
+\
+All API routes use the \`/api\` prefix.\
+\
+\| Method | Endpoint | Access | Description |\
+\| --- | --- | --- | --- |\
+\| \`POST\` | \`/api/auth/register\` | Public | Create an account |\
+\| \`POST\` | \`/api/auth/login\` | Public | Sign in and receive a JWT |\
+\| \`POST\` | \`/api/leave/apply\` | Employee | Submit a leave request |\
+\| \`GET\` | \`/api/leave/my\` | Employee | Get own requests and leave balance |\
+\| \`GET\` | \`/api/leave/all\` | Manager | List all requests |\
+\| \`PATCH\` | \`/api/leave/:id/approve\` | Manager | Approve a pending request |\
+\| \`PATCH\` | \`/api/leave/:id/reject\` | Manager | Reject a pending request |\
+\
+Protected endpoints require \`Authorization: Bearer \<token>\`.\
+\
+\## Database collections\
+\
+Mongoose creates the \`users\` and \`leaves\` collections.\
+\
+\- \*\*User\*\*: \`name\` (required), \`email\` (required, unique), \`password\` (required and hashed), \`role\` (\`EMPLOYEE\` or \`MANAGER\`, defaults to \`EMPLOYEE\`), and \`leaveBalance\` (defaults to 20).\
+\- \*\*Leave\*\*: \`employee\` (required reference to a user), \`startDate\`, \`endDate\`, \`days\`, \`reason\`, \`status\` (\`PENDING\`, \`APPROVED\`, or \`REJECTED\`), and Mongoose \`createdAt\`/\`updatedAt\` timestamps.\
+\
+\## Run locally\
+\
+Requirements: Node.js and MongoDB (local or hosted).\
+\
+1\. Install dependencies:\
+\
+&#x20;  \`\`\`sh\
+&#x20;  npm install\
+&#x20;  npm --prefix backend install\
+&#x20;  npm --prefix frontend install\
+&#x20;  \`\`\`\
+\
+2\. Copy \`backend/.env.example\` to \`backend/.env\` and set \`MONGO_URI\` and a private \`JWT_SECRET\`.\
+3\. Start the API and frontend from the project root:\
+\
+&#x20;  \`\`\`sh\
+&#x20;  npm run dev\
+&#x20;  \`\`\`\
+\
+&#x20;  The frontend runs at \`http\://localhost:5173\`; the API runs at \`http\://localhost:5050\`. The frontend uses \`http\://localhost:5050/api\` by default; set \`VITE_API_URL\` when the API is hosted elsewhere.\
+\
+To run either service separately, use \`npm --prefix backend run dev\` and \`npm --prefix frontend run dev\` in separate terminals.\
+\
+\## Deployment\
+\
+The root-level \`render.yaml\` configures the frontend and backend as a Render Blueprint. To deploy:\
+\
+1\. Create a MongoDB Atlas cluster and database user. Keep the database password and connection string private.\
+2\. In Render, choose \*\*New > Blueprint\*\*, connect this repository, and select the \`main\` branch.\
+3\. When prompted for \`MONGO_URI\`, enter the Atlas connection string for the \`leave-management\` database. Render generates \`JWT_SECRET\` and configures the frontend API URL and backend CORS origin from the Blueprint.\
+4\. Deploy the Blueprint. The frontend and API will be available at the \`onrender.com\` URLs shown in Render for \`sanjai282-leave-frontend\` and \`sanjai282-leave-api\`.\
+5\. If the backend cannot connect to Atlas, add the backend's outbound IP addresses from its Render settings to the Atlas IP access list, then redeploy.\
+\
+The free Render backend may spin down when idle, so the first request after a quiet period can take longer. The local development URLs are not the deployed URLs.\
+\
+To create a manager account, promote a trusted account directly in the database; never allow public sign-up to assign the manager role.\
+\
+Never commit \`.env\` files, database credentials, or JWT secrets.\
