@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: sanjai282-leave-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        value: https://sanjai282-leave-frontend.onrender.com
+
+  - type: web
+    name: sanjai282-leave-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://sanjai282-leave-api.onrender.com/api

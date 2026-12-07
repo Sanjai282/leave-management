@@ -96,17 +96,15 @@ To run either service separately, use `npm --prefix backend run dev` and `npm --
 
 ## Deployment
 
-The project has not been deployed yet. Add the live URLs here after deploying:
+The root-level `render.yaml` configures the frontend and backend as a Render Blueprint. To deploy:
 
-- Frontend: _not deployed_
-- Backend: _not deployed_
+1. Create a MongoDB Atlas cluster and database user. Keep the database password and connection string private.
+2. In Render, choose **New > Blueprint**, connect this repository, and select the `main` branch.
+3. When prompted for `MONGO_URI`, enter the Atlas connection string for the `leave-management` database. Render generates `JWT_SECRET` and configures the frontend API URL and backend CORS origin from the Blueprint.
+4. Deploy the Blueprint. The frontend and API will be available at the `onrender.com` URLs shown in Render for `sanjai282-leave-frontend` and `sanjai282-leave-api`.
+5. If the backend cannot connect to Atlas, add the backend's outbound IP addresses from its Render settings to the Atlas IP access list, then redeploy.
 
-Suggested deployment configuration:
-
-1. Create a MongoDB database and keep its connection string private.
-2. Deploy the backend from the `backend` directory with `npm install` as the build command and `npm start` as the start command. Set `MONGO_URI`, `JWT_SECRET`, and `CLIENT_URL` in the hosting provider's environment settings. `CLIENT_URL` should be the deployed frontend origin.
-3. Deploy the frontend from the `frontend` directory with `npm install`, `npm run build`, and `dist` as the output directory.
-4. Configure the deployed frontend's `VITE_API_URL` to the backend URL followed by `/api`.
+The free Render backend may spin down when idle, so the first request after a quiet period can take longer. The local development URLs are not the deployed URLs.
 
 To create a manager account, promote a trusted account directly in the database; never allow public sign-up to assign the manager role.
 
