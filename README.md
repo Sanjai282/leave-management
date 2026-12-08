@@ -20,8 +20,8 @@ leave-management/
 │   └── vite.config.js
 ├── docs/
 │   ├── images/
-│   │   ├── JWT Leave Management Flow-2026-12-08-091731.png
-│   │   ├── Role-Based Leave Approval Platform-2026-12-08-091541.png
+│   │   ├── Application architecture.png
+│   │   ├── End-to-end workflow.png
 │   │   └── leave-request-approval-pipeline.png
 │   └── leave-request-approval-pipeline.pdf
 ├── postman/
@@ -46,13 +46,13 @@ The API restricts leave operations by role. Public registration always creates a
 
 The architecture diagram shows a request moving from the React UI with a Bearer JWT through the Express app, authentication and leave routes, JWT and role checks, route handlers and business rules, Mongoose models, and MongoDB.
 
-![Application architecture](docs/images/JWT%20Leave%20Management%20Flow-2026-12-08-091731.png)
+![Application architecture](docs/images/Application%20architecture.png)
 
 ## End-to-end workflow
 
 The role-based diagram covers authentication, employee and administrator dashboards, leave submission and decisions, backend processing, and storage. CSV/Excel import-export and scheduled system jobs are not currently implemented.
 
-![Leave management end-to-end workflow](docs/images/Role-Based%20Leave%20Approval%20Platform-2026-12-08-091541.png)
+![Leave management end-to-end workflow](docs/images/End-to-end%20workflow.png)
 
 ## Leave request approval flow
 
