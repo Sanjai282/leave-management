@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1080" viewBox="0 0 1280 1080" role="img" aria-labelledby="title description">
+  <title id="title">Leave Management end-to-end workflow</title>
+  <desc id="description">Registration and login lead to employee leave submission. Managers review pending requests and approve or reject them. Logout clears browser storage. Import/export and scheduled jobs are not currently implemented.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title{font:700 28px Arial,sans-serif;fill:#172554}
+      .subtitle{font:15px Arial,sans-serif;fill:#475569}
+      .heading{font:700 17px Arial,sans-serif;fill:#172554}
+      .body{font:14px Arial,sans-serif;fill:#334155}
+      .small{font:12px Arial,sans-serif;fill:#475569}
+      .card{fill:#fff;stroke:#cbd5e1;stroke-width:1.5}
+      .arrow{fill:none;stroke:#64748b;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1280" height="1080" rx="18" fill="#f1f5f9"/>
+  <text x="640" y="50" text-anchor="middle" class="title">Leave Management — End-to-End Workflow</text>
+  <text x="640" y="78" text-anchor="middle" class="subtitle">Employee request lifecycle, manager decision, account session, and current feature scope</text>
+
+  <text x="50" y="122" class="heading">1. Account and session</text>
+  <rect x="50" y="140" width="350" height="125" rx="13" class="card"/>
+  <rect x="50" y="140" width="350" height="7" rx="4" fill="#2563eb"/>
+  <text x="72" y="176" class="heading">Register</text>
+  <text x="72" y="204" class="body">POST /api/auth/register</text>
+  <text x="72" y="229" class="body">Password hashed; role is EMPLOYEE</text>
+  <text x="72" y="250" class="small">Default leave balance: 20 days</text>
+
+  <rect x="465" y="140" width="350" height="125" rx="13" class="card"/>
+  <rect x="465" y="140" width="350" height="7" rx="4" fill="#7c3aed"/>
+  <text x="487" y="176" class="heading">Sign in</text>
+  <text x="487" y="204" class="body">POST /api/auth/login</text>
+  <text x="487" y="229" class="body">Password checked; JWT issued</text>
+  <text x="487" y="250" class="small">Token expires in 1 day</text>
+
+  <rect x="880" y="140" width="350" height="125" rx="13" class="card"/>
+  <rect x="880" y="140" width="350" height="7" rx="4" fill="#0f766e"/>
+  <text x="902" y="176" class="heading">Browser session</text>
+  <text x="902" y="204" class="body">Token + basic user profile stored</text>
+  <text x="902" y="229" class="body">Protected calls send Bearer JWT</text>
+  <text x="902" y="250" class="small">Role controls the dashboard/actions</text>
+
+  <path d="M400 202H455" class="arrow"/>
+  <path d="M815 202H870" class="arrow"/>
+
+  <text x="50" y="313" class="heading">2. Employee submits a request</text>
+  <rect x="50" y="332" width="350" height="145" rx="13" class="card"/>
+  <rect x="50" y="332" width="350" height="7" rx="4" fill="#2563eb"/>
+  <text x="72" y="369" class="heading">Employee dashboard</text>
+  <text x="72" y="398" class="body">GET /api/leave/my</text>
+  <text x="72" y="423" class="body">Shows leave balance and own requests</text>
+  <text x="72" y="450" class="small">Submit dates and a reason</text>
+
+  <rect x="465" y="332" width="350" height="145" rx="13" class="card"/>
+  <rect x="465" y="332" width="350" height="7" rx="4" fill="#d97706"/>
+  <text x="487" y="369" class="heading">Validate and submit</text>
+  <text x="487" y="398" class="body">POST /api/leave/apply</text>
+  <text x="487" y="423" class="body">JWT + EMPLOYEE role required</text>
+  <text x="487" y="450" class="small">Dates counted inclusively; check balance</text>
+
+  <rect x="880" y="332" width="350" height="145" rx="13" class="card"/>
+  <rect x="880" y="332" width="350" height="7" rx="4" fill="#ca8a04"/>
+  <text x="902" y="369" class="heading">Pending request saved</text>
+  <text x="902" y="398" class="body">Leave record starts as PENDING</text>
+  <text x="902" y="423" class="body">Balance is not deducted yet</text>
+  <text x="902" y="450" class="small">Request appears in manager queue</text>
+
+  <path d="M400 404H455" class="arrow"/>
+  <path d="M815 404H870" class="arrow"/>
+  <path d="M1055 477V530" class="arrow"/>
+
+  <text x="50" y="548" class="heading">3. Manager reviews and decides</text>
+  <rect x="50" y="568" width="350" height="145" rx="13" class="card"/>
+  <rect x="50" y="568" width="350" height="7" rx="4" fill="#7c3aed"/>
+  <text x="72" y="605" class="heading">Manager account</text>
+  <text x="72" y="634" class="body">Manager role assigned by trusted admin</text>
+  <text x="72" y="659" class="body">Public registration creates employees only</text>
+  <text x="72" y="686" class="small">Manager signs in through the same login</text>
+
+  <rect x="465" y="568" width="350" height="145" rx="13" class="card"/>
+  <rect x="465" y="568" width="350" height="7" rx="4" fill="#0f766e"/>
+  <text x="487" y="605" class="heading">Review all requests</text>
+  <text x="487" y="634" class="body">GET /api/leave/all</text>
+  <text x="487" y="659" class="body">JWT + MANAGER role required</text>
+  <text x="487" y="686" class="small">Only PENDING requests can be decided</text>
+
+  <path d="M400 640H455" class="arrow"/>
+  <path d="M815 640H858" class="arrow"/>
+  <path d="M900 600L942 640L900 680L858 640Z" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="900" y="636" text-anchor="middle" class="small">Choose</text>
+  <text x="900" y="652" text-anchor="middle" class="small">action</text>
+
+  <rect x="990" y="530" width="240" height="130" rx="13" class="card"/>
+  <rect x="990" y="530" width="240" height="7" rx="4" fill="#15803d"/>
+  <text x="1010" y="568" class="heading">Approve</text>
+  <text x="1010" y="596" class="body">PATCH .../:id/approve</text>
+  <text x="1010" y="620" class="small">Recheck balance, deduct days</text>
+  <text x="1010" y="642" class="small">Set status to APPROVED</text>
+
+  <rect x="990" y="690" width="240" height="130" rx="13" class="card"/>
+  <rect x="990" y="690" width="240" height="7" rx="4" fill="#dc2626"/>
+  <text x="1010" y="728" class="heading">Reject</text>
+  <text x="1010" y="756" class="body">PATCH .../:id/reject</text>
+  <text x="1010" y="780" class="small">Set status to REJECTED</text>
+  <text x="1010" y="802" class="small">Leave balance unchanged</text>
+
+  <path d="M930 620L980 595" class="arrow"/>
+  <path d="M930 660L980 755" class="arrow"/>
+
+  <rect x="465" y="770" width="350" height="115" rx="13" class="card"/>
+  <rect x="465" y="770" width="350" height="7" rx="4" fill="#2563eb"/>
+  <text x="487" y="808" class="heading">Refresh dashboard</text>
+  <text x="487" y="837" class="body">Updated status and balance are shown</text>
+  <text x="487" y="862" class="small">Employee sees own data; manager sees all</text>
+  <path d="M990 650C910 700 870 820 825 820" class="arrow"/>
+  <path d="M990 755C920 775 875 840 825 840" class="arrow"/>
+
+  <rect x="50" y="770" width="350" height="115" rx="13" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1.5"/>
+  <text x="72" y="808" class="heading">Sign out</text>
+  <text x="72" y="837" class="body">Clears token and user from localStorage</text>
+  <text x="72" y="862" class="small">JWT is not revoked server-side; it expires</text>
+
+  <rect x="50" y="930" width="1180" height="78" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="75" y="962" class="heading">Current feature scope</text>
+  <text x="75" y="988" class="body">CSV/Excel import-export and scheduled system jobs are not implemented in the current application.</text>
+</svg>
