@@ -20,8 +20,8 @@ leave-management/
 │   └── vite.config.js
 ├── docs/
 │   ├── images/
-│   │   ├── application-architecture.svg
-│   │   ├── end-to-end-flow.svg
+│   │   ├── application-architecture.png
+│   │   ├── end-to-end-flow.png
 │   │   └── leave-request-approval-pipeline.png
 │   └── leave-request-approval-pipeline.pdf
 ├── postman/
@@ -46,13 +46,13 @@ The API restricts leave operations by role. Public registration always creates a
 
 The diagram shows how browser requests pass through the React UI, Express routes and authorization middleware, Mongoose models, and MongoDB.
 
-![Application architecture](docs/images/application-architecture.svg)
+![Application architecture](docs/images/application-architecture.png)
 
 ## End-to-end workflow
 
 The workflow covers registration, login, employee leave submission, manager approval or rejection, balance updates, and sign out. CSV/Excel import-export and scheduled system jobs are not currently implemented.
 
-![Leave management end-to-end workflow](docs/images/end-to-end-flow.svg)
+![Leave management end-to-end workflow](docs/images/end-to-end-flow.png)
 
 ## Leave request approval flow
 
