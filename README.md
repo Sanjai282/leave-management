@@ -22,6 +22,8 @@ leave-management/
 │   ├── images/
 │   │   ├── application-architecture.png
 │   │   ├── end-to-end-flow.png
+│   │   ├── jwt-leave-management-flow.pdf
+│   │   ├── role-based-leave-approval-platform.pdf
 │   │   └── leave-request-approval-pipeline.png
 │   └── leave-request-approval-pipeline.pdf
 ├── postman/
@@ -44,15 +46,19 @@ The API restricts leave operations by role. Public registration always creates a
 
 ## Application architecture
 
-The diagram shows how browser requests pass through the React UI, Express routes and authorization middleware, Mongoose models, and MongoDB.
+The architecture diagram shows a request moving from the React UI with a Bearer JWT through the Express app, authentication and leave routes, JWT and role checks, route handlers and business rules, Mongoose models, and MongoDB.
 
 ![Application architecture](docs/images/application-architecture.png)
 
+[Open the original JWT leave management flow PDF](docs/images/jwt-leave-management-flow.pdf).
+
 ## End-to-end workflow
 
-The workflow covers registration, login, employee leave submission, manager approval or rejection, balance updates, and sign out. CSV/Excel import-export and scheduled system jobs are not currently implemented.
+The role-based diagram covers authentication, employee and administrator dashboards, leave submission and decisions, backend processing, and storage. CSV/Excel import-export and scheduled system jobs are not currently implemented.
 
 ![Leave management end-to-end workflow](docs/images/end-to-end-flow.png)
+
+[Open the original role-based leave approval PDF](docs/images/role-based-leave-approval-platform.pdf).
 
 ## Leave request approval flow
 
