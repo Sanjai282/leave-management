@@ -5,13 +5,11 @@ const { protect, authorize } = require("../middleware/auth");
 
 const router = express.Router();
 
-// Count days between two dates (inclusive)
 const countDays = (start, end) => {
   const ms = new Date(end) - new Date(start);
   return Math.floor(ms / (1000 * 60 * 60 * 24)) + 1;
 };
 
-// POST /api/leave/apply (EMPLOYEE only)
 router.post("/apply", protect, authorize("EMPLOYEE"), async (req, res) => {
   try {
     const { startDate, endDate, reason } = req.body;
@@ -22,7 +20,6 @@ router.post("/apply", protect, authorize("EMPLOYEE"), async (req, res) => {
     const days = countDays(startDate, endDate);
     const user = await User.findById(req.user.id);
 
-    // BUSINESS RULE: reject if balance is insufficient
     if (user.leaveBalance < days) {
       return res.status(400).json({
         message: `Insufficient balance. You have ${user.leaveBalance} days, requested ${days}`,
@@ -38,7 +35,6 @@ router.post("/apply", protect, authorize("EMPLOYEE"), async (req, res) => {
   }
 });
 
-// GET /api/leave/my (EMPLOYEE sees own requests)
 router.get("/my", protect, authorize("EMPLOYEE"), async (req, res) => {
   try {
     const leaves = await Leave.find({ employee: req.user.id }).sort({ createdAt: -1 });
@@ -49,7 +45,6 @@ router.get("/my", protect, authorize("EMPLOYEE"), async (req, res) => {
   }
 });
 
-// GET /api/leave/all (MANAGER sees all requests)
 router.get("/all", protect, authorize("MANAGER"), async (req, res) => {
   try {
     const leaves = await Leave.find()
@@ -61,7 +56,6 @@ router.get("/all", protect, authorize("MANAGER"), async (req, res) => {
   }
 });
 
-// PATCH /api/leave/:id/approve (MANAGER only)
 router.patch("/:id/approve", protect, authorize("MANAGER"), async (req, res) => {
   try {
     const leave = await Leave.findById(req.params.id);
@@ -70,13 +64,12 @@ router.patch("/:id/approve", protect, authorize("MANAGER"), async (req, res) => 
       return res.status(400).json({ message: "Only pending requests can be approved" });
     }
 
-    // BUSINESS RULE: validate balance again before approval
     const employee = await User.findById(leave.employee);
     if (employee.leaveBalance < leave.days) {
       return res.status(400).json({ message: "Employee has insufficient leave balance" });
     }
 
-    employee.leaveBalance -= leave.days; // update balance in DB
+    employee.leaveBalance -= leave.days; 
     await employee.save();
 
     leave.status = "APPROVED";
@@ -87,7 +80,6 @@ router.patch("/:id/approve", protect, authorize("MANAGER"), async (req, res) => 
   }
 });
 
-// PATCH /api/leave/:id/reject (MANAGER only)
 router.patch("/:id/reject", protect, authorize("MANAGER"), async (req, res) => {
   try {
     const leave = await Leave.findById(req.params.id);
