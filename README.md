@@ -7,16 +7,40 @@ A leave management application with a React/Vite frontend and an Express/MongoDB
 ```text
 leave-management/
 ├── backend/
+│   ├── config/
+│   │   └── db.js
 │   ├── middleware/
+│   │   └── auth.js
 │   ├── models/
+│   │   ├── Leave.js
+│   │   └── User.js
 │   ├── routes/
+│   │   ├── auth.js
+│   │   └── leave.js
+│   ├── .gitignore
 │   ├── .env.example
+│   ├── package-lock.json
 │   ├── package.json
 │   └── server.js
 ├── frontend/
 │   ├── public/
+│   │   ├── favicon.svg
+│   │   └── icons.svg
 │   ├── src/
+│   │   ├── assets/
+│   │   │   ├── hero.png
+│   │   │   ├── react.svg
+│   │   │   └── vite.svg
+│   │   ├── App.css
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── .gitignore
+│   ├── .oxlintrc.json
+│   ├── index.html
+│   ├── package-lock.json
 │   ├── package.json
+│   ├── README.md
 │   └── vite.config.js
 ├── docs/
 │   ├── images/
@@ -25,6 +49,18 @@ leave-management/
 │   │   └── leave-request-approval-pipeline.png
 │   └── leave-request-approval-pipeline.pdf
 ├── postman/
+│   ├── collections/
+│   │   └── Leave Management/
+│   │       ├── all-leaves.request.yaml
+│   │       ├── apply-leave.request.yaml
+│   │       ├── login.request.yaml
+│   │       └── my-leaves.request.yaml
+│   └── globals/
+│       └── workspace.globals.yaml
+├── .gitignore
+├── package-lock.json
+├── package.json
+├── render.yaml
 └── README.md
 ```
 
