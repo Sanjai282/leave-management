@@ -12,15 +12,3 @@ services:
         sync: false
       - key: JWT_SECRET
         generateValue: true
-      - key: CLIENT_URL
-        value: https://sanjai282-leave-frontend.onrender.com
-
-  - type: web
-    name: sanjai282-leave-frontend
-    runtime: static
-    rootDir: frontend
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
-    envVars:
-      - key: VITE_API_URL
-        value: https://sanjai282-leave-api.onrender.com/api

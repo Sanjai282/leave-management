@@ -146,15 +146,17 @@ To run either service separately, use `npm --prefix backend run dev` and `npm --
 
 ## Deployment
 
-The root-level `render.yaml` configures the frontend and backend as a Render Blueprint. To deploy:
+The root-level `render.yaml` configures the backend as a Render Blueprint. To deploy:
 
 1. Create a MongoDB Atlas cluster and database user. Keep the database password and connection string private.
 2. In Render, choose **New > Blueprint**, connect this repository, and select the `main` branch.
-3. When prompted for `MONGO_URI`, enter the Atlas connection string for the `leave-management` database. Render generates `JWT_SECRET` and configures the frontend API URL and backend CORS origin from the Blueprint.
-4. Deploy the Blueprint. The frontend and API will be available at the `onrender.com` URLs shown in Render for `sanjai282-leave-frontend` and `sanjai282-leave-api`.
-5. If the backend cannot connect to Atlas, add the backend's outbound IP addresses from its Render settings to the Atlas IP access list, then redeploy.
+3. When prompted for `MONGO_URI`, enter the Atlas connection string for the `leave-management` database. Render generates `JWT_SECRET`.
+4. Deploy the Blueprint. Render builds and starts the backend from the `backend` directory. The API URL appears in the Render dashboard; its `/` endpoint returns `LEAVE BACKEND OK`.
+5. If the backend cannot connect to Atlas, allow the backend's outbound IP addresses from its Render settings in the Atlas IP access list, then redeploy.
 
 The free Render backend may spin down when idle, so the first request after a quiet period can take longer. The local development URLs are not the deployed URLs.
+
+If you deploy a browser-based frontend later, set the backend's `CLIENT_URL` environment variable in Render to that frontend's URL so the API allows its cross-origin requests.
 
 To create a manager account, promote a trusted account directly in the database; never allow public sign-up to assign the manager role.
 
